@@ -1,0 +1,122 @@
+{
+    "Tracking Station Level 1": {
+        "singular_name": "Tracking Station Level 1",
+        "plural_name": "Tracking Station Level 1",
+        "rating": 2e+9,
+        "combinability_exponent": null,
+        "electricity_ec_per_mit": null,
+        "transmission_speed_mitps": null,
+        "packet_size_mit": null,
+        "packet_interval_s": null
+    },
+    "Tracking Station Level 2": {
+        "singular_name": "Tracking Station Level 2",
+        "plural_name": "Tracking Station Level 2",
+        "rating": 50e+9,
+        "combinability_exponent": null,
+        "electricity_ec_per_mit": null,
+        "transmission_speed_mitps": null,
+        "packet_size_mit": null,
+        "packet_interval_s": null
+    },
+    "Tracking Station Level 3": {
+        "singular_name": "Tracking Station Level 3",
+        "plural_name": "Tracking Station Level 3",
+        "rating": 250e+9,
+        "combinability_exponent": null,
+        "electricity_ec_per_mit": null,
+        "transmission_speed_mitps": null,
+        "packet_size_mit": null,
+        "packet_interval_s": null
+    },
+    "Communotron 16": {
+        "singular_name": "Communotron 16 direct antenna",
+        "plural_name": "Communotron 16 direct antennas",
+        "rating": 500e+3,
+        "combinability_exponent": 1.0,
+        "electricity_ec_per_mit": 6.0,
+        "transmission_speed_mitps": 3.33,
+        "packet_size_mit": 2.0,
+        "packet_interval_s": 0.6
+    },
+    "Communotron 16-S": {
+        "singular_name": "Communotron 16-S direct antenna",
+        "plural_name": "Communotron 16-S direct antennas",
+        "rating": 500e+3,
+        "combinability_exponent": 0.0,
+        "electricity_ec_per_mit": 6.0,
+        "transmission_speed_mitps": 3.33,
+        "packet_size_mit": 2.0,
+        "packet_interval_s": 0.6
+    },
+    "Communotron DTS-M1": {
+        "singular_name": "Communotron DTS-M1 direct antenna",
+        "plural_name": "Communotron DTS-M1 direct antennas",
+        "rating": 2e+9,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 6.0,
+        "transmission_speed_mitps": 5.71,
+        "packet_size_mit": 2.0,
+        "packet_interval_s": 0.35
+    },
+    "Communotron HG-55": {
+        "singular_name": "Communotron HG-55 direct antenna",
+        "plural_name": "Communotron HG-55 direct antennas",
+        "rating": 15e+9,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 6.67,
+        "transmission_speed_mitps": 20.0,
+        "packet_size_mit": 3.0,
+        "packet_interval_s": 0.15
+    },
+    "Communotron 88-88": {
+        "singular_name": "Communotron 88-88 direct antenna",
+        "plural_name": "Communotron 88-88 direct antennas",
+        "rating": 100e+9,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 10.0,
+        "transmission_speed_mitps": 20.0,
+        "packet_size_mit": 2.0,
+        "packet_interval_s": 0.1
+    },
+    "HG-5 High Gain Antenna": {
+        "singular_name": "HG-5 high gain relay antenna",
+        "plural_name": "HG-5 high gain relay antennas",
+        "rating": 5e+6,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 9.0,
+        "transmission_speed_mitps": 5.71,
+        "packet_size_mit": 2.0,
+        "packet_interval_s": 0.35
+    },
+    "RA-2 Relay Antenna": {
+        "singular_name": "RA-2 relay antenna",
+        "plural_name": "RA-2 relay antennas",
+        "rating": 2e+9,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 24.0,
+        "transmission_speed_mitps": 2.86,
+        "packet_size_mit": 1.0,
+        "packet_interval_s": 0.35
+    },
+    "RA-15 Relay Antenna": {
+        "singular_name": "RA-15 relay antenna",
+        "plural_name": "RA-15 relay antennas",
+        "rating": 15e+9,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 12.0,
+        "transmission_speed_mitps": 5.71,
+        "packet_size_mit": 2.0,
+        "packet_interval_s": 0.35
+    },
+    "RA-100 Relay Antenna": {
+        "singular_name": "RA-100 relay antenna",
+        "plural_name": "RA-100 relay antennas",
+        "rating": 100e+9,
+        "combinability_exponent": 0.75,
+        "electricity_ec_per_mit": 6.0,
+        "transmission_speed_mitps": 11.43,
+        "packet_size_mit": 4.0,
+        "packet_interval_s": 0.35
+    }
+}
