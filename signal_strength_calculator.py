@@ -7,10 +7,9 @@
     same antennas
 """
 from ksp_utils import get_antenna_constants
-import questionary
 from rich import print
 
-def get_number_of_antennas(antenna_constants: dict, which_array: str) -> int:
+def _get_number_of_antennas(antenna_constants: dict, which_array: str) -> int:
     """
     Get, from the user, the number of antennas an array will contain.
     which_array is expected to be the string "first" or "second", and
@@ -25,10 +24,30 @@ def get_number_of_antennas(antenna_constants: dict, which_array: str) -> int:
         antenna_number = 1
     else:
         while True:
-            antenna_number = int(input(f" How many {antenna_constants['plural_name']} are in the {which_array} array (this must be > 0) ? "))
-            if antenna_number > 0:
+            try:
+                antenna_number = int(input(f" How many {antenna_constants['plural_name']} are in the {which_array} array (this must be > 0) ? "))
+            except:
+                antenna_number = None
+
+            if antenna_number is not None and antenna_number > 0:
                 break
     return antenna_number
+
+def _get_distance_between_antennas() -> float:
+    """
+    Gets, from the user, the distance, in meters, between the two antenna arrays.
+    Checks that the distance is positive, but does not, otherwise, validate the
+    answer.
+    """
+    while True:
+        try:
+            distance = float(input(" Enter the distance, in meters, between the two antenna arrays (this must be a positive integer or float) ? "))
+        except:
+            distance = None
+
+        if distance is not None and distance >= 0:
+            break
+    return distance
 
 def main():
     print("Calculate the signal strength between two arrays of antennas. Each array consists")
@@ -37,9 +56,10 @@ def main():
     print()
 
     first_antenna_constants = get_antenna_constants("that will be used in the first array")
-    first_antenna_count = get_number_of_antennas(first_antenna_constants, "first")
+    first_antenna_count = _get_number_of_antennas(first_antenna_constants, "first")
     second_antenna_constants = get_antenna_constants("that will be used in the second array")
-    second_antenna_count = get_number_of_antennas(second_antenna_constants, "second")
+    second_antenna_count = _get_number_of_antennas(second_antenna_constants, "second")
+    distance = _get_distance_between_antennas()
 
 
 if __name__ == "__main__":
