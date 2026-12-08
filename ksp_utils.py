@@ -56,22 +56,24 @@ def get_altitude(parent_body_name: str) -> float:
     return altitude_m
 
 
-def get_antenna_constants(description: str | None = None) -> dict:
+def get_antenna_name_and_constants(description: str | None = None) -> tuple[str,dict]:
     """
-    Gets, from the user, the name of an antenna and returns the set of antenna
-    constants for it. The antenna is selected from a list of the ones available
-    in the game. Optionally, a description of the antenna can be supplied and
-    will be used in the prompt. If no description is supplied then a default
-    will be used.
+    Gets, from the user, the name of an antenna and returns the name and the
+    set of antenna constants for it. The antenna is selected from a list of
+    the ones available in the game. Optionally, a description of the antenna
+    can be supplied which will be used in the prompt. If no description is
+    given, then a default will be used.
 
     Args:
       description (str | None): An optional phrase to use in the prompt to the
         caller (e.g. )
 
     Returns:
+      str - the name of the antennna
       dict - a dictionary of contants from the antenna_constants.json file.
         Example:
             {
+                "key": "Tracking Station Level 1",
                 "singular_name": "Tracking Station Level 1",
                 "plural_name": "Tracking Station Level 1",
                 "rating": 2e+9,
@@ -90,15 +92,15 @@ def get_antenna_constants(description: str | None = None) -> dict:
     # name a rating are shown, but the full constants dictionary for the selected
     # antenna is returned.
     #
-    antenna_list = [questionary.Choice(title=f"{a['singular_name']} ({humanize.naturalsize(a['rating'], format='%.0f')})", value=a) for a in all_antenna_constants.values()]
+    antenna_list = [questionary.Choice(title=f"{a['singular_name']} ({humanize.naturalsize(a['rating'], format='%.0f')})", value=(a["key"],a)) for a in all_antenna_constants.values()]
 
-    selected_antenna = questionary.select(
+    name, constants = questionary.select(
         f"Select the name of the antenna{f' {description}' if description is not None else ''}",
         choices=antenna_list,
         qmark="",
     ).ask()
 
-    return selected_antenna
+    return name, constants
 
 def get_apsis(
     apsis: Apsis,
@@ -206,7 +208,7 @@ def get_parent_body_name_and_constants() -> tuple[str, dict]:
     """
     Gets, from the user, the name of the celestial body that the craft is,
     or will be, orbiting around and returns the name and its constants.
-    The name will have its first letter capitalized, and it msut be known
+    The name will have its first letter capitalized, and it must be known
     to the system.
     """
     #

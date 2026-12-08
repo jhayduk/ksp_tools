@@ -6,7 +6,7 @@
     The code assumes that an antenna array consists of one or more of the
     same antennas
 """
-from ksp_utils import get_antenna_constants
+from ksp_utils import get_antenna_name_and_constants
 from rich import print
 
 def _get_number_of_antennas(antenna_constants: dict, which_array: str) -> int:
@@ -55,11 +55,16 @@ def main():
     print("one end of the connection.")
     print()
 
-    first_antenna_constants = get_antenna_constants("that will be used in the first array")
+    first_antenna_name, first_antenna_constants = get_antenna_name_and_constants("that will be used in the first array")
     first_antenna_count = _get_number_of_antennas(first_antenna_constants, "first")
-    second_antenna_constants = get_antenna_constants("that will be used in the second array")
+    second_antenna_name, second_antenna_constants = get_antenna_name_and_constants("that will be used in the second array")
     second_antenna_count = _get_number_of_antennas(second_antenna_constants, "second")
     distance = _get_distance_between_antennas()
+    # TODO -v Take this out - debug statements
+    print(first_antenna_name, "$", first_antenna_constants, "$", first_antenna_count)
+    print(second_antenna_name, "$", second_antenna_constants, "$", second_antenna_count)
+    print(distance)
+    # TODO -^ Take this out - debug statements
 
 
 if __name__ == "__main__":

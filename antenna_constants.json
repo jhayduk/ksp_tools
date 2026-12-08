@@ -1,5 +1,6 @@
 {
     "Tracking Station Level 1": {
+        "key": "Tracking Station Level 1",
         "singular_name": "Tracking Station Level 1",
         "plural_name": "Tracking Station Level 1",
         "rating": 2e+9,
@@ -10,6 +11,7 @@
         "packet_interval_s": null
     },
     "Tracking Station Level 2": {
+        "key": "Tracking Station Level 2",
         "singular_name": "Tracking Station Level 2",
         "plural_name": "Tracking Station Level 2",
         "rating": 50e+9,
@@ -20,6 +22,7 @@
         "packet_interval_s": null
     },
     "Tracking Station Level 3": {
+        "key": "Tracking Station Level 3",
         "singular_name": "Tracking Station Level 3",
         "plural_name": "Tracking Station Level 3",
         "rating": 250e+9,
@@ -30,6 +33,7 @@
         "packet_interval_s": null
     },
     "Communotron 16": {
+        "key": "Communotron 16",
         "singular_name": "Communotron 16 direct antenna",
         "plural_name": "Communotron 16 direct antennas",
         "rating": 500e+3,
@@ -40,6 +44,7 @@
         "packet_interval_s": 0.6
     },
     "Communotron 16-S": {
+        "key": "Communotron 16-S",
         "singular_name": "Communotron 16-S direct antenna",
         "plural_name": "Communotron 16-S direct antennas",
         "rating": 500e+3,
@@ -50,6 +55,7 @@
         "packet_interval_s": 0.6
     },
     "Communotron DTS-M1": {
+        "key": "Communotron DTS-M1",
         "singular_name": "Communotron DTS-M1 direct antenna",
         "plural_name": "Communotron DTS-M1 direct antennas",
         "rating": 2e+9,
@@ -60,6 +66,7 @@
         "packet_interval_s": 0.35
     },
     "Communotron HG-55": {
+        "key": "Communotron HG-55",
         "singular_name": "Communotron HG-55 direct antenna",
         "plural_name": "Communotron HG-55 direct antennas",
         "rating": 15e+9,
@@ -70,6 +77,7 @@
         "packet_interval_s": 0.15
     },
     "Communotron 88-88": {
+        "key": "Communotron 88-88",
         "singular_name": "Communotron 88-88 direct antenna",
         "plural_name": "Communotron 88-88 direct antennas",
         "rating": 100e+9,
@@ -80,6 +88,7 @@
         "packet_interval_s": 0.1
     },
     "HG-5 High Gain Antenna": {
+        "key": "HG-5 High Gain Antenna",
         "singular_name": "HG-5 high gain relay antenna",
         "plural_name": "HG-5 high gain relay antennas",
         "rating": 5e+6,
@@ -90,6 +99,7 @@
         "packet_interval_s": 0.35
     },
     "RA-2 Relay Antenna": {
+        "key": "RA-2 Relay Antenna",
         "singular_name": "RA-2 relay antenna",
         "plural_name": "RA-2 relay antennas",
         "rating": 2e+9,
@@ -100,6 +110,7 @@
         "packet_interval_s": 0.35
     },
     "RA-15 Relay Antenna": {
+        "key": "RA-15 Relay Antenna",
         "singular_name": "RA-15 relay antenna",
         "plural_name": "RA-15 relay antennas",
         "rating": 15e+9,
@@ -110,6 +121,7 @@
         "packet_interval_s": 0.35
     },
     "RA-100 Relay Antenna": {
+        "key": "RA-100 Relay Antenna",
         "singular_name": "RA-100 relay antenna",
         "plural_name": "RA-100 relay antennas",
         "rating": 100e+9,
