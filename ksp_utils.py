@@ -56,6 +56,26 @@ def get_altitude(parent_body_name: str) -> float:
     return altitude_m
 
 
+@cache
+def get_antenna_constants(antenna_name: str) -> dict:
+    """
+    Given the name of an antenna, return the constants for that antenna.
+
+    This function is cached, so it is safe to call it multiple times even though
+    it gets the constants from a file.
+
+    This utility assumes that the antenna name is valid and will throw
+    a ValueError exception if it is not.
+    """
+    if not is_known_antenna(antenna_name):
+        raise ValueError(f"{antenna_name} was not found in the antenna_constants.json file. It is not a known antenna.")
+
+    with open('antenna_constants.json', 'r') as file:
+        all_antenna_constants = json.load(file)
+
+    return all_antenna_constants[antenna_name]
+
+
 def get_antenna_name_and_constants(description: str | None = None) -> tuple[str,dict]:
     """
     Gets, from the user, the name of an antenna and returns the name and the
@@ -89,16 +109,19 @@ def get_antenna_name_and_constants(description: str | None = None) -> tuple[str,
 
     #
     # Generate an array of questionary.Choice objects so that a natural sounding
-    # name a rating are shown, but the full constants dictionary for the selected
-    # antenna is returned.
+    # name and rating are shown. The name returned when the choice is made is
+    # the key into the dictionary in the antenna_constants.json file for the
+    # chosen antenna.
     #
-    antenna_list = [questionary.Choice(title=f"{a['singular_name']} ({humanize.naturalsize(a['rating'], format='%.0f')})", value=(a["key"],a)) for a in all_antenna_constants.values()]
+    antenna_list = [questionary.Choice(title=f"{a['singular_name']} ({humanize.naturalsize(a['rating'], format='%.0f')})", value=a["key"]) for a in all_antenna_constants.values()]
 
-    name, constants = questionary.select(
+    name = questionary.select(
         f"Select the name of the antenna{f' {description}' if description is not None else ''}",
         choices=antenna_list,
         qmark="",
     ).ask()
+
+    constants = get_antenna_constants(name)
 
     return name, constants
 
@@ -196,7 +219,7 @@ def get_celestial_body_constants(parent_body_name: str) -> dict:
     a ValueError exception if it is not.
     """
     if not is_known_celestial_body(parent_body_name):
-        raise ValueError(f"{parent_body_name} was not found in the body_constants.json file. It is not aknown celestial body.")
+        raise ValueError(f"{parent_body_name} was not found in the body_constants.json file. It is not a known celestial body.")
 
     with open('body_constants.json', 'r') as file:
         all_body_constants = json.load(file)
@@ -241,6 +264,23 @@ def get_parent_body_name_and_constants() -> tuple[str, dict]:
             print(f"{repr(err)}")
 
     return parent_body, parent_body_constants
+
+@cache
+def is_known_antenna(antenna_name: str) -> bool:
+    """
+    Returns True if the given antenna is in the antenna_constants.json
+    file, and False otherwise.
+
+    This function is cached, so it is safe to call it multiple times even though
+    it gets the constants from a file.
+
+    Antenna names are normalized to all caps before checking.
+    """
+    with open('antenna_constants.json', 'r') as file:
+        all_antenna_constants = json.load(file)
+
+    return antenna_name.upper() in list(map(lambda s: s.upper(), list(all_antenna_constants)))
+
 
 @cache
 def is_known_celestial_body(celestial_body_name: str) -> bool:
