@@ -227,6 +227,34 @@ def get_celestial_body_constants(parent_body_name: str) -> dict:
     return all_body_constants[parent_body_name]
 
 
+def get_number_of_antennas(
+        antenna_constants: dict,
+        which_array: str | None = None,
+        leading_space: bool | None = True) -> int:
+    """
+    Get, from the user, the number of antennas an array will contain.
+    which_array is expected to be the string "first" or "second", and
+    the function will return a 1 if the antenna_constants are for a
+    tracking station.
+
+    The leading_space option is to allow this to line up with questionary,
+    which is typically used for the antenna utilities. Set this to False if
+    that space is not desired.
+    """
+    if antenna_constants["singular_name"].startswith("Tracking Station"):
+        antenna_number = 1
+    else:
+        while True:
+            try:
+                antenna_number = int(input(f"{' ' if leading_space else ''}How many {antenna_constants['plural_name']} are in the{f' {which_array}' if which_array else ''} array (this must be > 0) ? "))
+            except:
+                antenna_number = None
+
+            if antenna_number is not None and antenna_number > 0:
+                break
+    return antenna_number
+
+
 def get_parent_body_name_and_constants() -> tuple[str, dict]:
     """
     Gets, from the user, the name of the celestial body that the craft is,

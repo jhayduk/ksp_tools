@@ -6,32 +6,9 @@
     The code assumes that an antenna array consists of one or more of the
     same antennas
 """
-from ksp_utils import get_antenna_name_and_constants
+from ksp_utils import get_antenna_name_and_constants, get_number_of_antennas
 from rich import print
 
-def _get_number_of_antennas(antenna_constants: dict, which_array: str) -> int:
-    """
-    Get, from the user, the number of antennas an array will contain.
-    which_array is expected to be the string "first" or "second", and
-    the function will return a 1 if the antenna_constants are for s
-    tracking station.
-
-    This is specific to the signal_strength_calculator and adds a space to
-    the front of the prompt because questionary is used to select the antenna
-    and it always adds a space.
-    """
-    if antenna_constants["singular_name"].startswith("Tracking Station"):
-        antenna_number = 1
-    else:
-        while True:
-            try:
-                antenna_number = int(input(f" How many {antenna_constants['plural_name']} are in the {which_array} array (this must be > 0) ? "))
-            except:
-                antenna_number = None
-
-            if antenna_number is not None and antenna_number > 0:
-                break
-    return antenna_number
 
 def _get_distance_between_antennas() -> float:
     """
@@ -56,9 +33,9 @@ def main():
     print()
 
     first_antenna_name, first_antenna_constants = get_antenna_name_and_constants("that will be used in the first array")
-    first_antenna_count = _get_number_of_antennas(first_antenna_constants, "first")
+    first_antenna_count = get_number_of_antennas(first_antenna_constants, "first")
     second_antenna_name, second_antenna_constants = get_antenna_name_and_constants("that will be used in the second array")
-    second_antenna_count = _get_number_of_antennas(second_antenna_constants, "second")
+    second_antenna_count = get_number_of_antennas(second_antenna_constants, "second")
     distance = _get_distance_between_antennas()
     # TODO -v Take this out - debug statements
     print(first_antenna_name, "$", first_antenna_constants, "$", first_antenna_count)
