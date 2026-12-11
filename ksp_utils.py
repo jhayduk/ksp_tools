@@ -113,7 +113,7 @@ def get_antenna_name_and_constants(description: str | None = None) -> tuple[str,
     # the key into the dictionary in the antenna_constants.json file for the
     # chosen antenna.
     #
-    antenna_list = [questionary.Choice(title=f"{a['singular_name']} ({humanize.naturalsize(a['rating'], format='%.0f')})", value=a["key"]) for a in all_antenna_constants.values()]
+    antenna_list = [questionary.Choice(title=f"{a['singular_name']} ({humanize.metric(a['rating'])})", value=a["key"]) for a in all_antenna_constants.values()]
 
     name = questionary.select(
         f"Select the name of the antenna{f' {description}' if description is not None else ''}",
